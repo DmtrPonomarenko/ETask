@@ -11,7 +11,7 @@ import SwiftUI
 struct EthenaTaskApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            CompositionRoot.accountView()
         }
     }
 }

@@ -23,3 +23,7 @@ public enum HttpConstants {
         case post = "POST"
     }
 }
+
+enum HttpError: Error {
+    case somethingWentWrong
+}

@@ -7,6 +7,8 @@
 
 import Foundation
 
-protocol AccountRepositoryProtocol {
-    func test() -> Bool
+public protocol AccountRepositoryProtocol: Sendable {
+    func getBalance() async throws -> Balance
+
+    func getTransactions() async throws -> [Transaction]
 }
