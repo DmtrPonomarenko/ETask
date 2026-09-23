@@ -1,0 +1,50 @@
+{
+  "items": [
+    {
+      "id": "c1",
+      "merchant": "Konbini",
+      "amount_minor": -1280,
+      "currency": "JPY",
+      "state": "posted",
+      "occurred_at": "2026-09-02T11:20:00Z",
+      "posted_amount_minor": -1280
+    },
+    {
+      "id": "c2",
+      "merchant": "Sift Bakery",
+      "amount_minor": -640,
+      "currency": "USD",
+      "state": "posted",
+      "occurred_at": "2026-09-02T09:05:00Z",
+      "posted_amount_minor": null
+    },
+    {
+      "id": "c3",
+      "merchant": "Hotel Aurelio",
+      "amount_minor": -24000,
+      "currency": "USD",
+      "state": "pending",
+      "occurred_at": "2026-09-01T18:40:00Z",
+      "posted_amount_minor": -21500
+    },
+    {
+      "id": "c4",
+      "merchant": "Ferry",
+      "amount_minor": -1900,
+      "currency": "USD",
+      "state": "posted",
+      "occurred_at": "2026-09-03T14:00:00Z",
+      "posted_amount_minor": -1900
+    },
+    {
+      "id": "c5",
+      "merchant": "Zara refund",
+      "amount_minor": 4999,
+      "currency": "USD",
+      "state": "reversed",
+      "occurred_at": "2026-08-30T11:00:00Z",
+      "posted_amount_minor": 4999
+    }
+  ],
+  "next_cursor": null
+}
