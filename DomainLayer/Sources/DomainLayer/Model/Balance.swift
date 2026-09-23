@@ -7,7 +7,7 @@
 
 import Foundation
 
-public struct Balance {
+public struct Balance: Sendable {
     public let availableMinor: Double
     public let pendingMinor: Double
     public let currency: Currency

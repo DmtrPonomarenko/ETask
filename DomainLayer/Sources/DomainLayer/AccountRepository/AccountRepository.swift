@@ -23,7 +23,7 @@ extension AccountRepository: AccountRepositoryProtocol {
         return Mapper.mapRemoteToDomain(response)
     }
     
-    func getTransactions() async throws -> [Transaction] {
+    func getTransactions() async throws -> [TransactionItem] {
         let response: TransactionsResponse = try await httpManager.request(router: GetTransactionsRequest())
         return Mapper.mapRemoteToDomain(response)
     }

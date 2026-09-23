@@ -7,7 +7,7 @@
 
 import Foundation
 
-public struct Transaction {
+public struct TransactionItem: Identifiable, Sendable {
     public let id: String
     public let merchant: String
     public let amountMinor: Double
@@ -17,8 +17,8 @@ public struct Transaction {
     public let postedAmountMinor: Double?
 }
 
-public extension Transaction {
-    enum State: String {
+public extension TransactionItem {
+    enum State: String, Sendable {
         case posted, pending, reversed, unknown
     }
 }

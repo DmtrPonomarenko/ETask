@@ -10,5 +10,5 @@ import Foundation
 public protocol AccountRepositoryProtocol: Sendable {
     func getBalance() async throws -> Balance
 
-    func getTransactions() async throws -> [Transaction]
+    func getTransactions() async throws -> [TransactionItem]
 }

@@ -7,7 +7,7 @@
 
 import Foundation
 
-public enum Currency: String {
+public enum Currency: String, Sendable {
     case usd = "USD"
     case jpy = "JPY"
     case unknown

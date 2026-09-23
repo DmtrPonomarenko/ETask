@@ -19,11 +19,11 @@ enum AccountRepositoryMapper {
         )
     }
 
-    static func mapRemoteToDomain(_ from: TransactionsResponse) -> [Transaction] {
+    static func mapRemoteToDomain(_ from: TransactionsResponse) -> [TransactionItem] {
         from.items.map { mapRemoteToDomain($0) }
     }
 
-    static func mapRemoteToDomain(_ from: TransactionDto) -> Transaction {
+    static func mapRemoteToDomain(_ from: TransactionDto) -> TransactionItem {
         .init(
             id: from.id,
             merchant: from.merchant,
