@@ -8,7 +8,7 @@ private let usdBalance = #"""
 """#
 
 private func makeRepository(balance: String = usdBalance, transactions: String = page()) -> AccountRepository {
-    AccountRepository(httpManager: HttpManager(responses: [
+    AccountRepository(httpManager: ServiceLayerDataProvider.mockHttpManager(responses: [
         .balance: Data(balance.utf8),
         .transactions: Data(transactions.utf8),
     ]))
@@ -109,7 +109,7 @@ private func item(
     }
 
     @Test func failedRequestThrows() async {
-        let repository = AccountRepository(httpManager: HttpManager(responses: [:]))
+        let repository = AccountRepository(httpManager: ServiceLayerDataProvider.mockHttpManager(responses: [:]))
 
         await #expect(throws: (any Error).self) {
             try await repository.getBalance()
@@ -117,7 +117,7 @@ private func item(
     }
 
     @Test func bundledFixturesDecode() async throws {
-        let repository = AccountRepository(httpManager: HttpManager(responses: [
+        let repository = AccountRepository(httpManager: ServiceLayerDataProvider.mockHttpManager(responses: [
             .balance: try bundledJSON("balance"),
             .transactions: try bundledJSON("transactions"),
         ]))

@@ -1,7 +1,7 @@
 # Decisions
 
 ## Clean Architecture
-- **Decided to add Domaon and Service Layers
+- **Decided to add Domain and Service Layers
 
 ## Assumptions (where the brief is ambiguous)
 - **`state` is the source of truth.** A `pending` item shows its authorised amount even when `posted_amount_minor` is set. The sample's Hotel Aurelio does this, although the spec says the field is null while pending. Showing −$215 as final before the charge settles is exactly the confident wrong number the brief warns about.
@@ -49,5 +49,5 @@ Having a network path doesn't mean a request will succeed: lifts, subway handove
 iOS 17.0 is the lowest version with what this screen uses: Observation (`@Observable`), `ContentUnavailableView` and `containerRelativeFrame`. Going lower would mean back-porting them. A money app isn't optional software, so people who haven't updated still need to see their balance. Raising it to 18 would add no API I use. Every iOS 17 device can run 18, so the floor only matters for people who don't update, and I'd revisit it each September against the real user base. The packages also declare macOS 14, only so that `swift test` runs without a simulator.
 
 ## Line count
-692 lines of Swift code: non-blank, non-comment, excluding tests and `Package.swift`. The raw count is 774. The command is in the README.
+686 lines of Swift code: non-blank, non-comment, excluding tests and `Package.swift`. The raw count is 766. The command is in the README.
 

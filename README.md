@@ -51,7 +51,7 @@ cd DomainLayer && swift test
 
 You can also run them in Xcode: close the app project, open `DomainLayer/Package.swift`, and press ⌘U.
 
-The tests (Swift Testing) cover `AccountRepository` end to end. They feed canned JSON through `HttpManager(responses:)`, so the real decoder and mapper run, with no random failures and no delay. They check:
+The tests (Swift Testing) cover `AccountRepository` end to end. They feed canned JSON through `MockHttpManager` (same `HttpManagerProtocol`, same `JSONDecoder.api()` decoder as the app), so the real decoding and mapping run, with no random failures and no delay. They check:
 
 - Minor units, currency, and `as_of` map correctly, and a null `as_of` becomes "unknown".
 - Any ISO 4217 code is accepted, lowercase is normalised, and unknown codes become `nil`. The UI then shows "Amount unavailable" rather than a guessed number.
@@ -79,4 +79,4 @@ Dependencies point one way: app → DomainLayer → ServiceLayer.
 find EthenaTask DomainLayer/Sources ServiceLayer/Sources -name '*.swift' -exec cat {} + | grep -vE '^\s*($|//)' | wc -l
 ```
 
-The command prints **692**: non-blank, non-comment Swift, excluding tests and the `Package.swift` manifests. The raw line count including blank lines is 774.
+The command prints **686**: non-blank, non-comment Swift, excluding tests and the `Package.swift` manifests. The raw line count including blank lines is 766.
