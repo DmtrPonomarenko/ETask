@@ -4,16 +4,7 @@ One Account screen shows the balance and a transaction history grouped by day; t
 
 - [DECISIONS.md](DECISIONS.md): what I decided, rejected, and left out.
 - [RUN.md](RUN.md): what the build shows on the attached sample.
-- Screen recording:
-
-
-Uploading Screen Recording.mov…
-
-
-
-
-
-
+- [docs/recording.mp4](docs/recording.mp4): screen recording.
 
 ## Run it
 
