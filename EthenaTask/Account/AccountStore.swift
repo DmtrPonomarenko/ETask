@@ -22,11 +22,7 @@ final class AccountStore {
         self.accountRepository = accountRepository
     }
 
-    /// Single-flight: callers (initial .task, pull-to-refresh, Retry) join the load already
-    /// in flight instead of racing it. If a waiting caller is cancelled (the view went away),
-    /// the load is cancelled too.
     func load() async {
-        // Never join a load that's already been cancelled; start a fresh one instead.
         if loadTask?.isCancelled == true {
             loadTask = nil
         }
@@ -61,7 +57,7 @@ private extension AccountStore {
         do {
             async let balance = accountRepository.getBalance()
             async let transactions = accountRepository.getTransactions()
-            let model = try await Contract.Model(
+            let model = try await makeModel(
                 balance: balance,
                 transactions: transactions,
                 fetchedAt: .now
@@ -69,8 +65,6 @@ private extension AccountStore {
             lastModel = model
             state = .loaded(model, refreshFailed: false)
         } catch where Task.isCancelled {
-            // Cancelled, not failed: don't show an error. Only reachable when the view went
-            // away, and its .task starts a fresh load if it comes back.
             return
         } catch {
             if case .loaded(let model, _) = state {
@@ -80,8 +74,30 @@ private extension AccountStore {
             }
         }
     }
+
+    func makeModel(
+        balance: Balance,
+        transactions: [TransactionItem],
+        fetchedAt: Date
+    ) -> Contract.Model {
+        let sorted = transactions.sorted { $0.occurredAt > $1.occurredAt }
+        let hasNewerTransactions = balance.lastUpdated.map { asOf in
+            sorted.contains { $0.occurredAt > asOf }
+        } ?? false
+        let byDay = Dictionary(grouping: sorted) { Calendar.current.startOfDay(for: $0.occurredAt) }
+        let days = byDay.keys.sorted(by: >).map { day in
+            Contract.DaySection(day: day, transactions: byDay[day] ?? [])
+        }
+        return Contract.Model(
+            balance: balance,
+            days: days,
+            hasNewerTransactions: hasNewerTransactions,
+            fetchedAt: fetchedAt
+        )
+    }
 }
 
+// MARK: - Debug state
 #if DEBUG
 extension AccountStore {
     func apply(_ debugState: Contract.DebugState) async {
@@ -97,7 +113,7 @@ extension AccountStore {
             guard let lastModel else {
                 return
             }
-            let empty = Contract.Model(
+            let empty = makeModel(
                 balance: lastModel.balance,
                 transactions: [],
                 fetchedAt: lastModel.fetchedAt
