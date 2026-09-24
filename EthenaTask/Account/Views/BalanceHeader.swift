@@ -1,10 +1,3 @@
-//
-//  BalanceHeader.swift
-//  EthenaTask
-//
-//  Created by Dmitry Ponomarenko on 24.09.2026.
-//
-
 import SwiftUI
 import DomainLayer
 
@@ -52,7 +45,7 @@ struct BalanceHeader: View {
         }
     }
 
-    private func money(_ minor: Double) -> String? {
-        AccountStoreContract.string(minor: minor, currency: balance.currency)
+    private func money(_ minor: Int) -> String? {
+        AccountStoreContract.string(minor: minor, currencyCode: balance.currencyCode)
     }
 }

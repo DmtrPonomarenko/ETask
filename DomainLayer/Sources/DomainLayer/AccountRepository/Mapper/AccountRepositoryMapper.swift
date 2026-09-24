@@ -1,20 +1,15 @@
-//
-//  File.swift
-//  DomainLayer
-//
-//  Created by Dmitry Ponomarenko on 23.09.2026.
-//
-
 import Foundation
 import ServiceLayer
 
 enum AccountRepositoryMapper {
+    private static let isoCurrencyCodes = Set(Locale.Currency.isoCurrencies.map(\.identifier))
+
     // MARK: - Remote to Domain
     static func mapRemoteToDomain(_ from: BalanceDto) -> Balance {
         .init(
             availableMinor: from.availableMinor,
             pendingMinor: from.pendingMinor,
-            currency: .init(rawValue: from.currency) ?? .unknown,
+            currencyCode: currencyCode(from.currency),
             lastUpdated: from.asOf
         )
     }
@@ -28,10 +23,15 @@ enum AccountRepositoryMapper {
             id: from.id,
             merchant: from.merchant,
             amountMinor: from.amountMinor,
-            currency: .init(rawValue: from.currency) ?? .unknown,
+            currencyCode: currencyCode(from.currency),
             state: .init(rawValue: from.state) ?? .unknown,
             occurredAt: from.occurredAt,
             postedAmountMinor: from.postedAmountMinor
         )
+    }
+
+    /// Only ISO 4217 codes survive; anything else becomes nil so the UI shows no number rather than a guessed one.
+    private static func currencyCode(_ code: String) -> String? {
+        isoCurrencyCodes.contains(code.uppercased()) ? code.uppercased() : nil
     }
 }

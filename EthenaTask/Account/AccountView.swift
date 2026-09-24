@@ -1,10 +1,3 @@
-//
-//  AccountView.swift
-//  EthenaTask
-//
-//  Created by Dmitry Ponomarenko on 23.09.2026.
-//
-
 import SwiftUI
 import DomainLayer
 
@@ -19,7 +12,6 @@ struct AccountView: View {
                     await store.load()
                 }
                 .navigationTitle("Account")
-                .navigationBarTitleDisplayMode(.large)
                 #if DEBUG
                 .toolbar {
                     ToolbarItem(placement: .topBarTrailing) {

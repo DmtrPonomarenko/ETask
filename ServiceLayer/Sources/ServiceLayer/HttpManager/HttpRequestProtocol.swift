@@ -1,19 +1,10 @@
-//
-//  File.swift
-//  ServiceLayer
-//
-//  Created by Dmitry Ponomarenko on 23.09.2026.
-//
-
-import Foundation
-
 public protocol HttpRequestProtocol {
     var path: HttpConstants.Path { get }
     var method: HttpConstants.Method { get }
 }
 
 public enum HttpConstants {
-    public enum Path: String {
+    public enum Path: String, Sendable {
         case balance = "/balance"
         case transactions = "/transactions"
     }

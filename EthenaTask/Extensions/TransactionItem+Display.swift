@@ -1,21 +1,13 @@
-//
-//  TransactionItem+Display.swift
-//  EthenaTask
-//
-//  Created by Dmitry Ponomarenko on 23.09.2026.
-//
-
-import Foundation
 import DomainLayer
 import SwiftUI
 
 extension TransactionItem {
 
-    var displayMinor: Double {
+    var displayMinor: Int {
         state == .posted ? (postedAmountMinor ?? amountMinor) : amountMinor
     }
 
-    var authorisedMinorIfChanged: Double? {
+    var authorisedMinorIfChanged: Int? {
         guard state == .posted, let posted = postedAmountMinor, posted != amountMinor else { return nil }
         return amountMinor
     }
@@ -38,8 +30,8 @@ extension TransactionItem {
         }
     }
 
-    func money(_ minor: Double) -> String {
-        AccountStoreContract.string(minor: minor, currency: currency) ?? "Amount unavailable"
+    func money(_ minor: Int) -> String {
+        AccountStoreContract.string(minor: minor, currencyCode: currencyCode) ?? "Amount unavailable"
     }
 
     var statusColor: Color {

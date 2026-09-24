@@ -1,10 +1,3 @@
-//
-//  AccountStoreContract.swift
-//  EthenaTask
-//
-//  Created by Dmitry Ponomarenko on 23.09.2026.
-//
-
 import Foundation
 import DomainLayer
 
@@ -51,11 +44,11 @@ enum AccountStoreContract {
         var needsData: Bool { [.empty, .stale, .refreshing].contains(self) }
     }
 
-    static func string(minor: Double, currency: Currency) -> String? {
-        guard currency != .unknown else { return nil }
+    static func string(minor: Int, currencyCode: String?) -> String? {
+        guard let currencyCode else { return nil }
         let formatter = NumberFormatter()
         formatter.numberStyle = .currency
-        formatter.currencyCode = currency.rawValue
+        formatter.currencyCode = currencyCode
         let value = Decimal(minor) / pow(10, formatter.maximumFractionDigits)
         return formatter.string(from: value as NSDecimalNumber)
     }

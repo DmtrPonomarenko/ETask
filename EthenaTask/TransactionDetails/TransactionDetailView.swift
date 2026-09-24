@@ -1,10 +1,3 @@
-//
-//  TransactionDetailView.swift
-//  EthenaTask
-//
-//  Created by Dmitry Ponomarenko on 23.09.2026.
-//
-
 import SwiftUI
 import DomainLayer
 

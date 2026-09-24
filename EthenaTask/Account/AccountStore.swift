@@ -1,10 +1,3 @@
-//
-//  AccountStore.swift
-//  EthenaTask
-//
-//  Created by Dmitry Ponomarenko on 23.09.2026.
-//
-
 import Foundation
 import DomainLayer
 
